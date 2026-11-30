@@ -33,12 +33,32 @@ function render() {
   scoreDisplay.textContent = score;
 }
 
-function moveLeft() {
+function getIndex(line, position, direction) {
+  switch (direction) {
+    case "left":
+      return line * size + position;
+    case "right":
+      return line * size + (size - 1 - position);
+    case "up":
+      return position * size + line;
+    case "down":
+      return (size - 1 - position) * size + line;
+  }
+}
+
+function move(direction) {
   let changed = false;
-  for (let start = 0; start < values.length; start += size) {
-    const row = values.slice(start, start + size);
+
+  for (let line = 0; line < size; line++) {
+    const indexes = Array.from(
+      { length: size },
+      (_, position) => getIndex(line, position, direction)
+    );
+
+    const original = indexes.map(index => values[index]);
     const packed = [];
-    for (let value of row) {
+
+    for (let value of original) {
       if (!value) continue;
       while (packed.at(-1) === value) {
         value += packed.pop();
@@ -46,22 +66,33 @@ function moveLeft() {
       }
       packed.push(value);
     }
-    for (let column = 0; column < size; column++) {
-      const value = packed[column] ?? 0;
-      if (row[column] !== value) changed = true;
-      values[start + column] = value;
-    }
+
+    indexes.forEach((index, position) => {
+      const value = packed[position] ?? 0;
+      if (original[position] !== value) changed = true;
+      values[index] = value;
+    });
   }
+
   if (changed) {
     spawnTiles(1 + Math.floor(Math.random() * 2));
     render();
   }
 }
 
+const directions = {
+  ArrowLeft: "left",
+  ArrowRight: "right",
+  ArrowUp: "up",
+  ArrowDown: "down"
+};
+
 document.addEventListener("keydown", (event) => {
-  if (event.key === "ArrowLeft") {
+  const direction = directions[event.key];
+
+  if (direction) {
     event.preventDefault();
-    moveLeft();
+    move(direction);
   }
 });
 

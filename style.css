@@ -19,7 +19,12 @@ header {
   margin-bottom: 1rem;
 }
 
-h1 { margin: 0; font-size: clamp(3rem, 12vw, 5rem); line-height: 1; }
+h1 {
+  margin: 0;
+  font-size: clamp(3rem, 12vw, 5rem);
+  line-height: 1;
+}
+
 .score {
   margin: 0;
   padding: .4rem 1.4rem;
@@ -28,26 +33,68 @@ h1 { margin: 0; font-size: clamp(3rem, 12vw, 5rem); line-height: 1; }
   color: white;
   text-align: center;
 }
-.score strong { display: block; font-size: 1.4rem; }
+
+.score strong {
+  display: block;
+  font-size: 1.4rem;
+}
 
 #board {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
   aspect-ratio: 1;
   gap: 2%;
   padding: 2.5%;
   background: #b3a18f;
   border-radius: .8rem;
+  container-type: inline-size;
 }
+
 .cell {
   display: grid;
   place-items: center;
+  min-width: 0;
+  min-height: 0;
   background: #d9ccbc;
   border-radius: .4rem;
-  font-size: clamp(1.5rem, 7vw, 2.8rem);
+  font-size: 10cqw;
   font-weight: 700;
 }
 
-.cell[data-value="2"] { background: #f4ece2; }
-.cell[data-value="4"] { background: #f4dfb9; }
+.cell[data-value] { background: #242424; color: white; }
+
+.cell[data-value="2"] { background: #f4ece2; color: #51483f; }
+.cell[data-value="4"] { background: #f4dfb9; color: #51483f; }
+.cell[data-value="8"] { background: #f2b179; color: #34271c; }
+.cell[data-value="16"] { background: #f59563; color: #34271c; }
+.cell[data-value="32"] { background: #e8794e; color: #34271c; }
+.cell[data-value="64"] { background: #b94728; }
+.cell[data-value="128"] { background: #f4d77a; color: #34271c; }
+.cell[data-value="256"] { background: #ecc34c; color: #34271c; }
+.cell[data-value="512"] { background: #dfa82c; color: #34271c; }
+.cell[data-value="1024"] { background: #c58b1b; color: #34271c; }
+.cell[data-value="2048"] { background: #986b0c; }
+.cell[data-value="4096"] { background: #387c66; }
+.cell[data-value="8192"] { background: #246b9e; }
+.cell[data-value="16384"] { background: #6551a4; }
+.cell[data-value="32768"] { background: #9b3973; }
+.cell[data-value="65536"] { background: #343b62; }
+.cell[data-value="131072"] { background: #3f2720; }
+
+.cell[data-value="1024"],
+.cell[data-value="2048"],
+.cell[data-value="4096"],
+.cell[data-value="8192"] {
+  font-size: 8cqw;
+}
+
+.cell[data-value="16384"],
+.cell[data-value="32768"],
+.cell[data-value="65536"] {
+  font-size: 6.5cqw;
+}
+
+.cell[data-value="131072"] {
+  font-size: 5.5cqw;
+}
