@@ -216,5 +216,26 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+let touchStartX = 0;
+let touchStartY = 0;
+
+board.addEventListener("touchstart", (event) => {
+  touchStartX = event.touches[0].clientX;
+  touchStartY = event.touches[0].clientY;
+}, { passive: true });
+
+board.addEventListener("touchend", (event) => {
+  const deltaX = event.changedTouches[0].clientX - touchStartX;
+  const deltaY = event.changedTouches[0].clientY - touchStartY;
+
+  if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 30) return;
+
+  if (Math.abs(deltaX) > Math.abs(deltaY)) {
+    move(deltaX > 0 ? "right" : "left");
+  } else {
+    move(deltaY > 0 ? "down" : "up");
+  }
+});
+
 spawnTiles(1 + Math.floor(Math.random() * 3));
 render();
