@@ -98,3 +98,18 @@ h1 {
 .cell[data-value="131072"] {
   font-size: 5.5cqw;
 }
+
+#board {
+  position: relative;
+}
+
+.tile-ghost {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#board.is-moving > .cell:not(.tile-ghost) {
+  background: #d9ccbc;
+  color: transparent;
+}
