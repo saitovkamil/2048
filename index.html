@@ -14,6 +14,31 @@
       <p class="score">Счёт <strong id="score">0</strong></p>
     </header>
     <section id="board" aria-label="Игровое поле 4 на 4"></section>
+    <div class="game-actions" id="game-actions">
+      <button id="undo" type="button" disabled>Отменить ход</button>
+      <button id="new-game" type="button">Новая игра</button>
+    </div>
+    <section class="game-over" id="game-over" hidden>
+      <h2>Игра окончена</h2>
+      <p>Ваш результат: <strong id="final-score">0</strong></p>
+      <form id="record-form">
+        <label for="player-name">Ваше имя</label>
+        <input id="player-name" type="text" maxlength="32" required placeholder="Введите имя">
+        <button type="submit">Сохранить результат</button>
+      </form>
+      <p id="record-saved" role="status" hidden>Ваш рекорд сохранён</p>
+      <button id="restart" type="button">Новая игра</button>
+    </section>
+    <details class="records">
+      <summary>Таблица рекордов</summary>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>№</th><th>Имя</th><th>Очки</th><th>Дата</th></tr></thead>
+          <tbody id="records-body"></tbody>
+        </table>
+      </div>
+    </details>
+    <p id="storage-warning" class="storage-warning" role="status" hidden>Не удалось сохранить данные в браузере.</p>
   </main>
 </body>
 </html>
